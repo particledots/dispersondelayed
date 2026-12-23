@@ -1,7 +1,10 @@
 # Changelog
 
-## 0.1.1
+## 0.1.1 — finished 2026-12-23
 
+- Tested in Logic by Bryn on 2026-12-23 on the Intel Mac: works. Commit 4bbf6bb, Actions run 51332827851, all jobs green.
+  Engine self-test 168 checks (Linux, Apple Silicon, Intel code), plugin-layer check 227 checks, none failed; auval passed
+  (Apple Silicon and Intel code); pluginval strictness 5 passed (AU and VST3).
 - Fixed: with Sharpness high, the read-out showed a long number (Endless Choir: "Q 13.1951" instead of "Q 13"). It now shows
   one decimal below Q 10 and a whole number from Q 10 up, on the panel, in the knob's pop-up and in Logic.
 - New check: no number in any read-out (Logic's text, the pop-ups, the panel) may have more than 2 decimals or 4 digits.

@@ -9,7 +9,7 @@ In Logic: **Audio Units > particledots > Disperson Delayed** (an audio effect: p
 stereo, or stereo). The name is a play on "this person".
 
 Status: **finished. 0.1.0 (milestone 1 of 1) tested in Logic on both Macs on 2026-12-22: works.**
-0.1.1 fixes the Sharpness read-out; not yet tested in Logic.
+**0.1.1 (Sharpness read-out fix) tested in Logic on the Intel Mac on 2026-12-23: works.**
 
 ## Installing
 
@@ -163,3 +163,7 @@ green; auval passed as Apple Silicon and as Intel code; pluginval strictness 5 p
   after saving and reopening the project.
 - **Intel Mac** (macOS 12.7.8, Logic Pro 10.7.8), no issues: installing, the panel, first load, saving and reopening, and Total
   Breakdown at Quality 8x.
+
+**0.1.1, 2026-12-23: works.** Tested by Bryn on the Intel Mac (macOS 12.7.8, Logic Pro 10.7.8) in one round, commit 4bbf6bb,
+Actions run 51332827851 (all jobs green). All four steps passed: installing; Endless Choir reading Q 13; one decimal below
+Q 10 and whole numbers from Q 10 up, under the knob and in its pop-up; no long number for Sharpness in Logic's Controls view.
