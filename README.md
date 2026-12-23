@@ -8,7 +8,7 @@ build guide and schematic were used only to understand how it behaves.
 In Logic: **Audio Units > particledots > Disperson Delayed** (an audio effect: put it in an Audio FX slot, mono, mono to
 stereo, or stereo). The name is a play on "this person".
 
-Status: **0.1.0 (milestone 1 of 1) built; waiting for the test in Logic.**
+Status: **finished. 0.1.0 (milestone 1 of 1) tested in Logic on both Macs on 2026-12-22: works.**
 
 ## Installing
 
@@ -151,4 +151,13 @@ Fonts: Space Grotesk and Marcellus (SIL Open Font License, licences in `plugin/F
 
 ## Test results
 
-Not yet tested in Logic.
+**Milestone 1 (0.1.0), 2026-12-22: works.** Tested by Bryn in one round, commit f13a1f0, Actions run 51203513677 (all jobs
+green; auval passed as Apple Silicon and as Intel code; pluginval strictness 5 passed for AU and VST3).
+
+- **M4 Mac mini** (macOS Tahoe, Logic Pro 11.2.2), all nine steps passed: installing, the panel as in the approved draft;
+  moving echoes on first load with the panel following; Three Clean Echoes staying on the beat through a tempo change; Freq and
+  Delay sweeping smoothly; F/back at full staying under control; The Module with Damage from 0 to 100% ("it totally
+  disintegrates - fun"); no preset much louder or quieter than the others; Zoom 75% and 200%; settings and zoom coming back
+  after saving and reopening the project.
+- **Intel Mac** (macOS 12.7.8, Logic Pro 10.7.8), no issues: installing, the panel, first load, saving and reopening, and Total
+  Breakdown at Quality 8x.
