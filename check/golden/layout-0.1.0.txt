@@ -1,0 +1,54 @@
+0 p1On v1 | Path 1 On | range 0.0000..1.0000 step 1.0000 | default 1.0000 | switch
+1 p1Freq v1 | Path 1 Freq | range 0.0000..1.0000 step 0.0000 | default 0.3560
+2 p1FreqSource v1 | Path 1 Freq source | range 0.0000..3.0000 step 1.0000 | default 1.0000 | choices Off;LFO 1;LFO 2;Follower
+3 p1FreqMove v1 | Path 1 Freq move | range -1.0000..1.0000 step 0.0000 | default 0.4000
+4 p1Delay v1 | Path 1 Delay | range 0.0000..1.0000 step 0.0000 | default 0.5357
+5 p1DelaySource v1 | Path 1 Delay source | range 0.0000..3.0000 step 1.0000 | default 0.0000 | choices Off;LFO 1;LFO 2;Follower
+6 p1DelayMove v1 | Path 1 Delay move | range -1.0000..1.0000 step 0.0000 | default 0.0000
+7 p1Sync v1 | Path 1 Sync | range 0.0000..1.0000 step 1.0000 | default 1.0000 | switch
+8 p1Mode v1 | Path 1 Mode | range 0.0000..1.0000 step 1.0000 | default 0.0000 | choices Normal;Broken
+9 p1Feedback v1 | Path 1 Feedback | range 0.0000..1.0000 step 0.0000 | default 0.5200
+10 p1Level v1 | Path 1 Level | range 0.0000..1.0000 step 0.0000 | default 0.7200
+11 p1Pan v1 | Path 1 Pan | range -1.0000..1.0000 step 0.0000 | default -0.6000
+12 p2On v1 | Path 2 On | range 0.0000..1.0000 step 1.0000 | default 1.0000 | switch
+13 p2Freq v1 | Path 2 Freq | range 0.0000..1.0000 step 0.0000 | default 0.5503
+14 p2FreqSource v1 | Path 2 Freq source | range 0.0000..3.0000 step 1.0000 | default 1.0000 | choices Off;LFO 1;LFO 2;Follower
+15 p2FreqMove v1 | Path 2 Freq move | range -1.0000..1.0000 step 0.0000 | default 0.4000
+16 p2Delay v1 | Path 2 Delay | range 0.0000..1.0000 step 0.0000 | default 0.4633
+17 p2DelaySource v1 | Path 2 Delay source | range 0.0000..3.0000 step 1.0000 | default 2.0000 | choices Off;LFO 1;LFO 2;Follower
+18 p2DelayMove v1 | Path 2 Delay move | range -1.0000..1.0000 step 0.0000 | default 0.1200
+19 p2Sync v1 | Path 2 Sync | range 0.0000..1.0000 step 1.0000 | default 0.0000 | switch
+20 p2Mode v1 | Path 2 Mode | range 0.0000..1.0000 step 1.0000 | default 0.0000 | choices Normal;Broken
+21 p2Feedback v1 | Path 2 Feedback | range 0.0000..1.0000 step 0.0000 | default 0.6000
+22 p2Level v1 | Path 2 Level | range 0.0000..1.0000 step 0.0000 | default 0.7200
+23 p2Pan v1 | Path 2 Pan | range -1.0000..1.0000 step 0.0000 | default 0.0000
+24 p3On v1 | Path 3 On | range 0.0000..1.0000 step 1.0000 | default 1.0000 | switch
+25 p3Freq v1 | Path 3 Freq | range 0.0000..1.0000 step 0.0000 | default 0.7534
+26 p3FreqSource v1 | Path 3 Freq source | range 0.0000..3.0000 step 1.0000 | default 3.0000 | choices Off;LFO 1;LFO 2;Follower
+27 p3FreqMove v1 | Path 3 Freq move | range -1.0000..1.0000 step 0.0000 | default 0.4400
+28 p3Delay v1 | Path 3 Delay | range 0.0000..1.0000 step 0.0000 | default 0.7287
+29 p3DelaySource v1 | Path 3 Delay source | range 0.0000..3.0000 step 1.0000 | default 2.0000 | choices Off;LFO 1;LFO 2;Follower
+30 p3DelayMove v1 | Path 3 Delay move | range -1.0000..1.0000 step 0.0000 | default 0.3600
+31 p3Sync v1 | Path 3 Sync | range 0.0000..1.0000 step 1.0000 | default 0.0000 | switch
+32 p3Mode v1 | Path 3 Mode | range 0.0000..1.0000 step 1.0000 | default 1.0000 | choices Normal;Broken
+33 p3Feedback v1 | Path 3 Feedback | range 0.0000..1.0000 step 0.0000 | default 0.4500
+34 p3Level v1 | Path 3 Level | range 0.0000..1.0000 step 0.0000 | default 0.6670
+35 p3Pan v1 | Path 3 Pan | range -1.0000..1.0000 step 0.0000 | default 0.6000
+36 feed v1 | Feed | range 0.0000..1.0000 step 1.0000 | default 0.0000 | choices Sum;Split
+37 sharpness v1 | Sharpness | range 0.0000..1.0000 step 0.0000 | default 0.5000
+38 lag v1 | Lag | range 0.0000..1.0000 step 0.0000 | default 0.4959
+39 damage v1 | Damage | range 0.0000..1.0000 step 0.0000 | default 0.3500
+40 feedbackInto v1 | Feedback into | range 0.0000..1.0000 step 1.0000 | default 0.0000 | choices Delay;Filter
+41 lfo1Rate v1 | LFO 1 Rate | range 0.0000..1.0000 step 0.0000 | default 0.3269
+42 lfo1Shape v1 | LFO 1 Shape | range 0.0000..6.0000 step 1.0000 | default 0.0000 | choices Sine;Triangle;Saw up;Saw down;Square;Random steps;Random smooth
+43 lfo1Sync v1 | LFO 1 Sync | range 0.0000..1.0000 step 1.0000 | default 0.0000 | switch
+44 lfo1Spread v1 | LFO 1 Spread | range 0.0000..1.0000 step 0.0000 | default 1.0000
+45 lfo2Rate v1 | LFO 2 Rate | range 0.0000..1.0000 step 0.0000 | default 0.2813
+46 lfo2Shape v1 | LFO 2 Shape | range 0.0000..6.0000 step 1.0000 | default 6.0000 | choices Sine;Triangle;Saw up;Saw down;Square;Random steps;Random smooth
+47 lfo2Sync v1 | LFO 2 Sync | range 0.0000..1.0000 step 1.0000 | default 1.0000 | switch
+48 lfo2Spread v1 | LFO 2 Spread | range 0.0000..1.0000 step 0.0000 | default 0.5000
+49 followGain v1 | Follower Gain | range 0.0000..1.0000 step 0.0000 | default 0.5000
+50 followSpeed v1 | Follower Speed | range 0.0000..1.0000 step 0.0000 | default 0.4824
+51 mix v1 | Mix | range 0.0000..1.0000 step 0.0000 | default 0.5000
+52 out v1 | Out | range 0.0000..1.0000 step 0.0000 | default 0.7200
+53 quality v1 | Quality | range 0.0000..2.0000 step 1.0000 | default 1.0000 | choices 2x;4x;8x
