@@ -13,6 +13,8 @@
 //      picture; the live update is much lighter than drawing the whole panel; closed, it draws nothing.
 //   6. The presets: Logic's list, each sets the controls as the engine's table says, never Quality.
 //   7. Heavy random automation of every control stays finite and below full scale. CPU of the whole layer.
+//   8. Read-outs: no number anywhere (Logic's text for every control, the knobs' pop-ups, everything drawn on the panel)
+//      has more than 2 decimals or more than 4 digits; Sharpness has one decimal below Q 10 and none from Q 10 up.
 //
 // The build workflow runs it on every push and fails if any check fails. "--snapshot <folder>" writes pictures of the
 // panel; "--write-golden" writes the 0.1.0 control list (once, for the first build).
@@ -394,8 +396,8 @@ static juce::Component* findById (juce::Component& c, const juce::String& id)
     return nullptr;
 }
 
-// Draws the whole panel once with the text recorder on; checks every text fits the panel and touches no other.
-static int checkTexts (Proc& proc, const char* state)
+// Draws the whole panel once with the text recorder on and hands back every text on it.
+static std::vector<DdStyle::DrawnText> drawnTexts (Proc& proc)
 {
     std::vector<DdStyle::DrawnText> rec;
     DdStyle::textRecorder() = &rec;
@@ -408,6 +410,13 @@ static int checkTexts (Proc& proc, const char* state)
         ed->paintEntireComponent (g, true);
     }
     DdStyle::textRecorder() = nullptr;
+    return rec;
+}
+
+// .. and checks every text fits the panel and touches no other.
+static int checkTexts (Proc& proc, const char* state)
+{
+    const auto rec = drawnTexts (proc);
     int bad = 0;
     for (size_t i = 0; i < rec.size(); ++i)
     {
@@ -599,6 +608,113 @@ static void testFlowLines()
     for (int y : { 60, 220, 380 }) filterOk = filterOk && lineAt (128 + 400, y + 64) && lineAt (128 + 100, y + 64);
     CHECK (delayOk, "F/back into Delay: the line ends in front of the delay");
     CHECK (filterOk, "F/back into Filter: the line runs to the front of the filter");
+}
+
+// ------------------------------------------------------------------------------------------------ 8. read-outs
+
+// A number that was never rounded, such as "Q 13.1951": more than 2 decimals, or more than 4 digits altogether.
+// (The longest wanted ones have 4: "16.00 kHz".)
+static bool longNumber (const juce::String& t)
+{
+    int digits = 0, decimals = 0;
+    bool point = false;
+    for (auto c = t.getCharPointer(); ! c.isEmpty();)
+    {
+        const juce::juce_wchar ch = c.getAndAdvance();
+        if (juce::CharacterFunctions::isDigit (ch)) { ++digits; if (point) ++decimals; }
+        else if (ch == '.' && digits > 0 && ! point) point = true;
+        else { digits = 0; decimals = 0; point = false; }
+        if (decimals > 2 || digits > 4) return true;
+    }
+    return false;
+}
+
+static void testReadouts()
+{
+    using namespace DdParams;
+    for (const char* t : { "Q 13.1951", "0.12345 Hz", "12345 ms" }) CHECK (longNumber (t), "the check catches \"%s\"", t);
+    for (const char* t : { "Q 13", "Q 5.0", "16.00 kHz", "-10.5 dB", "1/16 T", "100%", "1 bar" }) CHECK (! longNumber (t), "and lets \"%s\" pass", t);
+
+    int bad = 0;
+    long read = 0;
+    juce::StringArray named;                                        // each faulty read-out is named once
+    auto look = [&] (const juce::String& t, const juce::String& where)
+    {
+        ++read;
+        if (! longNumber (t)) return;
+        ++bad;
+        if (! named.contains (where) && named.size() < 60)
+        {
+            named.add (where);
+            std::printf ("  long number: %s shows \"%s\"\n", where.toRawUTF8(), t.toRawUTF8());
+        }
+    };
+    Proc proc;
+    auto setSync = [&] (float on)
+    {
+        for (int p = 0; p < 3; ++p) setReal (param (proc, path[p][Sync]), on);
+        for (int i = 0; i < 2; ++i) setReal (param (proc, lfoSync[i]), on);
+    };
+
+    // What Logic is given (the control, its automation): every control over its whole range, Sync off and on
+    for (float sync : { 0.0f, 1.0f })
+    {
+        setSync (sync);
+        for (auto* p : allParams (proc))
+            for (int i = 0; i <= 10000; ++i) look (p->getText ((float) i / 10000.0f, 128), "Logic, " + p->paramID);
+    }
+    // What a knob's pop-up shows while it is turned
+    {
+        std::unique_ptr<juce::AudioProcessorEditor> ed (proc.createEditor());
+        auto& panel = dynamic_cast<DispersonDelayedAudioProcessorEditor&> (*ed).getPanel();
+        int popups = 0;
+        for (float sync : { 0.0f, 1.0f })
+        {
+            setSync (sync);
+            for (const auto& k : DispersonDelayedPanel::knobInfo())
+                if (auto* s = dynamic_cast<juce::Slider*> (findById (panel, k.id)))
+                {
+                    ++popups;
+                    for (int i = 0; i <= 1000; ++i)
+                        look (s->getTextFromValue (s->getMinimum() + (s->getMaximum() - s->getMinimum()) * (double) i / 1000.0), juce::String ("pop-up, ") + k.id);
+                }
+        }
+        CHECK (popups == 2 * (int) DispersonDelayedPanel::knobInfo().size(), "every knob's pop-up was read (%d)", popups);
+    }
+    // Everything written on the panel: all controls stepped together over their ranges, then every preset
+    for (float sync : { 0.0f, 1.0f })
+        for (int i = 0; i <= 100; ++i)
+        {
+            for (auto* p : allParams (proc)) p->setValueNotifyingHost ((float) i / 100.0f);
+            for (int p = 0; p < 3; ++p) setReal (param (proc, path[p][On]), 1.0f);
+            setSync (sync);
+            for (const auto& t : drawnTexts (proc)) look (t.text, "the panel");
+        }
+    for (int i = 0; i < proc.getNumPrograms(); ++i)
+    {
+        proc.setCurrentProgram (i);
+        for (const auto& t : drawnTexts (proc)) look (t.text, "panel, " + proc.getProgramName (i));
+    }
+    CHECK (bad == 0, "no read-out shows a long number (%d of %ld do)", bad, read);
+
+    // Sharpness: one decimal below Q 10, a whole number from Q 10 up
+    int wrong = 0;
+    auto* s = param (proc, sharpness);
+    for (int i = 0; i <= 10000; ++i)
+    {
+        const float q = dd::sharpnessQ (s->convertFrom0to1 ((float) i / 10000.0f));
+        const auto t = s->getText ((float) i / 10000.0f, 128);
+        const auto number = t.fromFirstOccurrenceOf ("Q ", false, false);
+        const bool ok = t.startsWith ("Q ") && number.containsOnly ("0123456789.")
+                        && (q < 9.95f ? number.indexOfChar ('.') == number.length() - 2 && number.indexOfChar ('.') > 0 : ! number.containsChar ('.'))
+                        && std::fabs (number.getFloatValue() - q) <= (q < 9.95f ? 0.051f : 0.501f);
+        if (! ok && ++wrong <= 4) std::printf ("  Sharpness at Q %.4f reads \"%s\"\n", q, t.toRawUTF8());
+    }
+    CHECK (wrong == 0, "Sharpness reads one decimal below Q 10 and whole numbers from Q 10 up (%d wrong)", wrong);
+    proc.setCurrentProgram (7);
+    const auto choir = s->getText (s->getValue(), 128);
+    CHECK (choir == "Q 13", "Endless Choir reads %s", choir.toRawUTF8());
+    std::printf ("read-outs: %ld read (Logic, pop-ups, panel), %d with a long number; Endless Choir shows %s\n", read, bad, choir.toRawUTF8());
 }
 
 // ------------------------------------------------------------------------------------------------ 6. presets
@@ -817,6 +933,7 @@ int main (int argc, char** argv)
     testFlowLines();
     testLiveAreas();
     testPresets();
+    testReadouts();
     testDrawingCost();
     testAutomation();
     testCpu();

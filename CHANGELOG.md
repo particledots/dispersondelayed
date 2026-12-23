@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed: with Sharpness high, the read-out showed a long number (Endless Choir: "Q 13.1951" instead of "Q 13"). It now shows
+  one decimal below Q 10 and a whole number from Q 10 up, on the panel, in the knob's pop-up and in Logic.
+- New check: no number in any read-out (Logic's text, the pop-ups, the panel) may have more than 2 decimals or 4 digits.
+  Sharpness was the only one that did. The 0.1.0 checks only measured whether each value fitted its place, and "Q 13.1951" did.
+- Nothing else changed: the engine, the 54 controls and the panel layout are those of 0.1.0.
+
 ## 0.1.0 — milestone 1 of 1, finished 2026-12-22
 
 - Tested in Logic by Bryn on 2026-12-22, commit f13a1f0, all passed in one round. M4 Mac mini: all nine test steps. Intel Mac:

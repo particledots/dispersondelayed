@@ -9,6 +9,7 @@ In Logic: **Audio Units > particledots > Disperson Delayed** (an audio effect: p
 stereo, or stereo). The name is a play on "this person".
 
 Status: **finished. 0.1.0 (milestone 1 of 1) tested in Logic on both Macs on 2026-12-22: works.**
+0.1.1 fixes the Sharpness read-out; not yet tested in Logic.
 
 ## Installing
 
@@ -130,7 +131,8 @@ GitHub Actions builds everything; nothing is compiled on a Mac by hand. Every pu
 2. **Plugin-layer check** (`check/`, `DispersonDelayedCheck`): the control list, saved projects, hosting like Logic, the real
    latency, Logic's tempo and bar, the panel at five zoom sizes (the title in the drawn pixels, every text, every value and
    menu entry, no overlaps, dimming, the flow lines, the stored artwork, the live areas, the drawing cost), the presets,
-   heavy automation. It also draws the `panel-pictures` download.
+   heavy automation, and every read-out (no number
+   with more than 2 decimals or 4 digits). It also draws the `panel-pictures` download.
 3. **macOS build**: AU and VST3, universal, ad-hoc signed; Apple's **auval** (Apple Silicon and Intel) and **pluginval**
    (strictness 5, AU and VST3). Any failure makes the build red. Then the package with the shared installer and INSTALL.txt.
 

@@ -59,7 +59,8 @@ juce::String panText (float v)
 juce::String sharpnessText (float v)
 {
     const float q = dd::sharpnessQ (v);
-    return "Q " + juce::String (q, q < 9.95f ? 1 : 0);
+    // (juce::String takes "0 decimals" to mean "as many as there are", so whole numbers go through roundToInt)
+    return "Q " + (q < 9.95f ? juce::String (q, 1) : juce::String (juce::roundToInt (q)));
 }
 juce::String msText (float ms)
 {
